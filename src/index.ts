@@ -34,8 +34,6 @@ app.get('/', (c) => {
     timestamp: new Date().toISOString(),
     endpoints: {
       monitor: 'POST /monitor?bury_content=xxx',
-      logs: 'GET /monitor/logs?page=1&limit=20',
-      health: 'GET /monitor/health',
     },
   })
 })
