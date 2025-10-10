@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
-import { db } from '@/lib/db'
-import { playerLogs } from '@/database/schema'
+import { useDrizzle } from '@/lib/db'
+import { NewPlayerLog, playerLogs } from '@/database/schema'
 import { z } from 'zod'
 
 export const monitorRoutes = new Hono()
@@ -28,6 +28,8 @@ const PlayerLogsArraySchema = z.array(PlayerLogSchema)
 
 monitorRoutes.post('/monitor', async (c) => {
   try {
+    const db = useDrizzle(c)
+
     // 1. Get bury_content parameter
     const buryContent = c.req.query('bury_content')
     if (!buryContent) {
@@ -72,7 +74,7 @@ monitorRoutes.post('/monitor', async (c) => {
     const logs = parseResult.data
 
     // 5. Prepare data for insertion
-    const insertData = logs.map((log, index) => {
+    const insertData: NewPlayerLog[] = logs.map((log, index) => {
       let featureObj = null
       if (log.feature) {
         try {
@@ -110,7 +112,7 @@ monitorRoutes.post('/monitor', async (c) => {
 
     // 6. Batch insert into database
     try {
-      await db.insert(playerLogs).values(insertData)
+      await db?.insert(playerLogs).values(insertData)
 
       logger.info('Player logs inserted successfully', JSON.stringify({
         count: logs.length,

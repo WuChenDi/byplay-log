@@ -1,18 +1,20 @@
-import {
-  pgTable,
-  text,
-  timestamp,
-  jsonb,
-  integer,
-  index,
-  bigint,
-  serial,
-} from 'drizzle-orm/pg-core'
+import { integer, sqliteTable, text, index } from 'drizzle-orm/sqlite-core'
 
-export const playerLogs = pgTable(
+const trackingFields = {
+  createdAt: integer('created_at', { mode: 'timestamp' })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer('updated_at', { mode: 'timestamp' })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdateFn(() => new Date()),
+  isDeleted: integer('is_deleted').notNull().default(0),
+}
+
+export const playerLogs = sqliteTable(
   'player_logs',
   {
-    id: serial('id').primaryKey(),
+    id: integer('id').primaryKey({ autoIncrement: true }),
 
     // Basic identification information
     userId: integer('user_id').notNull(),
@@ -21,7 +23,7 @@ export const playerLogs = pgTable(
     topicId: integer('topic_id'),
 
     // Report timestamp
-    time: bigint('time', { mode: 'number' }).notNull(),
+    time: integer('time').notNull(),
 
     // Version information
     version: text('version').notNull(),
@@ -32,17 +34,17 @@ export const playerLogs = pgTable(
     platform: text('platform'),
 
     // Device features
-    feature: jsonb('feature'),
+    feature: text('feature', { mode: 'json' }),
 
     // Player configuration
-    playerConfig: jsonb('player_config'),
+    playerConfig: text('player_config', { mode: 'json' }),
 
     // Runtime information
-    vplayerRuntime: jsonb('vplayer_runtime'),
-    playerRuntime: jsonb('player_runtime'),
+    vplayerRuntime: text('vplayer_runtime', { mode: 'json' }),
+    playerRuntime: text('player_runtime', { mode: 'json' }),
 
     // Execution progress information
-    executeProgressInfos: jsonb('execute_progress_infos'),
+    executeProgressInfos: text('execute_progress_infos', { mode: 'json' }),
 
     // Request metadata
     buryContent: text('bury_content').notNull(),
@@ -50,9 +52,7 @@ export const playerLogs = pgTable(
     userAgent: text('user_agent'),
     country: text('country'),
 
-    createdAt: timestamp('created_at').defaultNow().notNull(),
-    updatedAt: timestamp('updated_at').defaultNow().notNull(),
-    isDeleted: integer('is_deleted').notNull().default(0),
+    ...trackingFields,
   },
   (table) => [
     index('player_logs_user_id_idx').on(table.userId),
