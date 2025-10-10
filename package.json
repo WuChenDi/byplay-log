@@ -1,0 +1,47 @@
+{
+  "name": "byplay-log",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "description": "ByPlay Log Monitor",
+  "author": "wudi <wuchendi96@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/WuChenDi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WuChenDi/byplay-log.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "wrangler dev --ip 0.0.0.0 --port 3000 src/index.ts",
+    "deploy": "wrangler deploy --minify",
+    "build": "bun build src/index.ts --outdir dist --target browser",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "db:studio": "drizzle-kit studio --port 3001 --host 0.0.0.0",
+    "db:pull": "drizzle-kit pull",
+    "db:push": "drizzle-kit push",
+    "db:gen": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:up": "drizzle-kit up"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.7.3",
+    "@libsql/client": "^0.15.15",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.6",
+    "hono": "^4.9.10",
+    "postgres": "^3.4.7",
+    "winston": "^3.18.3",
+    "winston-daily-rotate-file": "^5.0.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251008.0",
+    "@types/node": "^22",
+    "drizzle-kit": "^0.31.5",
+    "wrangler": "^4.4.0"
+  }
+}
