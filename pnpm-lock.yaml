@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@hono/zod-validator':
         specifier: ^0.7.3
-        version: 0.7.3(hono@4.9.10)(zod@4.1.12)
+        version: 0.7.3(hono@4.10.2)(zod@4.1.12)
       '@libsql/client':
         specifier: ^0.15.15
         version: 0.15.15
@@ -21,8 +21,8 @@ importers:
         specifier: ^0.44.6
         version: 0.44.6(@cloudflare/workers-types@4.20251008.0)(@libsql/client@0.15.15)(postgres@3.4.7)
       hono:
-        specifier: ^4.9.10
-        version: 4.9.10
+        specifier: ^4.10.2
+        version: 4.10.2
       postgres:
         specifier: ^3.4.7
         version: 3.4.7
@@ -1010,8 +1010,8 @@ packages:
   glob-to-regexp@0.4.1:
     resolution: {integrity: sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==}
 
-  hono@4.9.10:
-    resolution: {integrity: sha512-AlI15ijFyKTXR7eHo7QK7OR4RoKIedZvBuRjO8iy4zrxvlY5oFCdiRG/V/lFJHCNXJ0k72ATgnyzx8Yqa5arug==}
+  hono@4.10.2:
+    resolution: {integrity: sha512-p6fyzl+mQo6uhESLxbF5WlBOAJMDh36PljwlKtP5V1v09NxlqGru3ShK+4wKhSuhuYf8qxMmrivHOa/M7q0sMg==}
     engines: {node: '>=16.9.0'}
 
   inherits@2.0.4:
@@ -1510,9 +1510,9 @@ snapshots:
   '@esbuild/win32-x64@0.25.4':
     optional: true
 
-  '@hono/zod-validator@0.7.3(hono@4.9.10)(zod@4.1.12)':
+  '@hono/zod-validator@0.7.3(hono@4.10.2)(zod@4.1.12)':
     dependencies:
-      hono: 4.9.10
+      hono: 4.10.2
       zod: 4.1.12
 
   '@img/sharp-darwin-arm64@0.33.5':
@@ -1889,7 +1889,7 @@ snapshots:
 
   glob-to-regexp@0.4.1: {}
 
-  hono@4.9.10: {}
+  hono@4.10.2: {}
 
   inherits@2.0.4: {}
 
