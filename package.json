@@ -30,20 +30,20 @@
     "db:up": "drizzle-kit up"
   },
   "dependencies": {
-    "@hono/zod-validator": "^0.7.3",
+    "@hono/zod-validator": "^0.7.4",
     "@libsql/client": "^0.15.15",
     "dotenv": "^17.2.3",
-    "drizzle-orm": "^0.44.6",
-    "hono": "^4.9.10",
+    "drizzle-orm": "^0.44.7",
+    "hono": "^4.10.3",
     "postgres": "^3.4.7",
     "winston": "^3.18.3",
     "winston-daily-rotate-file": "^5.0.0",
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20251008.0",
-    "@types/node": "^22",
+    "@cloudflare/workers-types": "^4.20251014.0",
+    "@types/node": "^24",
     "drizzle-kit": "^0.31.5",
-    "wrangler": "^4.4.0"
+    "wrangler": "^4.45.0"
   }
 }
