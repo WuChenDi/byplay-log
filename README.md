@@ -29,6 +29,9 @@
   </p>
 </p> -->
 
+> [!WARNING]
+> This repository has been moved to: [byplay-log](https://github.com/WuChenDi/projects/tree/main/apps/byplay-log)
+
 # ByPlay Log
 
 ByPlay Log Monitor - Video player monitoring and analysis service
