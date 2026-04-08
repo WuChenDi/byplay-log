@@ -44,6 +44,6 @@
     "@cloudflare/workers-types": "^4.20251014.0",
     "@types/node": "^24",
     "drizzle-kit": "^0.31.5",
-    "wrangler": "^4.45.0"
+    "wrangler": "^4.59.1"
   }
 }
